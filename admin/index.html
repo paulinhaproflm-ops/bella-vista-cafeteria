@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Painel Bella Vista — Editar Site</title>
+    <meta name="theme-color" content="#23150f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Work+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="adm-topo">
+        <div class="adm-topo__linha">
+            <div class="adm-topo__marca">
+                <img src="../img/logo-bella-vista-creme.png" width="776" height="519" alt="Bella Vista">
+                <div>
+                    <h1>Painel do Site</h1>
+                    <p class="adm-topo__sub" id="status-rascunho">Carregando dados…</p>
+                </div>
+            </div>
+            <button type="button" class="adm-btn-acesso" id="btn-config">
+                <span class="ponto" id="ponto-acesso"></span>
+                <span id="texto-acesso">Acesso</span>
+            </button>
+        </div>
+
+        <nav class="adm-abas" aria-label="Seções para editar">
+            <button type="button" class="aba" data-aba="inicio" aria-selected="true">Início</button>
+            <button type="button" class="aba" data-aba="destaques" aria-selected="false">Destaques</button>
+            <button type="button" class="aba" data-aba="cardapio" aria-selected="false">Cardápio</button>
+            <button type="button" class="aba" data-aba="fotos" aria-selected="false">Fotos</button>
+            <button type="button" class="aba" data-aba="info" aria-selected="false">Informações</button>
+        </nav>
+    </header>
+
+    <main class="adm-conteudo">
+        <!-- 1. INÍCIO (HERO) -->
+        <section class="painel" id="painel-inicio">
+            <div class="card">
+                <h2>Abertura do site (Hero)</h2>
+                <p class="ajuda">É a primeira tela que o cliente vê ao abrir o link.</p>
+
+                <div class="campo">
+                    <label for="hero-antes">Título — início</label>
+                    <input type="text" id="hero-antes" placeholder="Ex.: Café passado na hora,">
+                </div>
+                <div class="campo">
+                    <label for="hero-destaque">Título — parte em destaque (itálico caramelo)</label>
+                    <input type="text" id="hero-destaque" placeholder="Ex.: brownies artesanais">
+                </div>
+                <div class="campo">
+                    <label for="hero-depois">Título — final</label>
+                    <input type="text" id="hero-depois" placeholder="Ex.: e doces feitos aqui.">
+                </div>
+                <div class="campo">
+                    <label for="hero-sub">Subtítulo</label>
+                    <textarea id="hero-sub" rows="3"></textarea>
+                </div>
+
+                <div class="campo">
+                    <label>Foto principal de fundo</label>
+                    <div class="foto-upload">
+                        <img id="prev-hero-foto" class="thumb-lg" src="../img/hero-brownie.jpg" alt="Prévia da foto de abertura">
+                        <div class="foto-upload__acoes">
+                            <label class="btn btn--sec btn--full" for="file-hero-foto">Trocar foto pelo celular</label>
+                            <input type="file" id="file-hero-foto" accept="image/*" hidden>
+                            <span class="caminho-atual" id="txt-hero-foto">img/hero-brownie.jpg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. DESTAQUES -->
+        <section class="painel" id="painel-destaques" hidden>
+            <div class="card">
+                <h2>Seção Destaques</h2>
+                <div class="campo">
+                    <label for="dest-eyebrow">Rótulo acima do título</label>
+                    <input type="text" id="dest-eyebrow">
+                </div>
+                <div class="campo">
+                    <label for="dest-titulo">Título da seção</label>
+                    <input type="text" id="dest-titulo">
+                </div>
+                <div class="campo">
+                    <label for="dest-sub">Texto de apoio</label>
+                    <textarea id="dest-sub" rows="2"></textarea>
+                </div>
+            </div>
+
+            <div id="lista-destaques" class="stack"></div>
+
+            <button type="button" class="btn btn--sec btn--full" id="btn-add-destaque">+ Adicionar destaque</button>
+        </section>
+
+        <!-- 3. CARDÁPIO -->
+        <section class="painel" id="painel-cardapio" hidden>
+            <div class="card">
+                <h2>Cabeçalho do Cardápio</h2>
+                <div class="campo">
+                    <label for="card-titulo">Título</label>
+                    <input type="text" id="card-titulo">
+                </div>
+                <div class="campo">
+                    <label for="card-sub">Texto explicativo</label>
+                    <textarea id="card-sub" rows="2"></textarea>
+                </div>
+            </div>
+
+            <div id="lista-categorias" class="stack"></div>
+
+            <button type="button" class="btn btn--sec btn--full" id="btn-add-categoria">+ Nova categoria no cardápio</button>
+        </section>
+
+        <!-- 4. FOTOS (BANNERS E GALERIA) -->
+        <section class="painel" id="painel-fotos" hidden>
+            <div class="card">
+                <h2>Foto do banner Coffee Break</h2>
+                <div class="foto-upload">
+                    <img id="prev-cb-foto" class="thumb-lg" src="../img/brownie-artesanal.jpg" alt="Prévia Coffee Break">
+                    <div class="foto-upload__acoes">
+                        <label class="btn btn--sec btn--full" for="file-cb-foto">Trocar foto</label>
+                        <input type="file" id="file-cb-foto" accept="image/*" hidden>
+                        <span class="caminho-atual" id="txt-cb-foto">img/brownie-artesanal.jpg</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Foto da Nossa História</h2>
+                <div class="foto-upload">
+                    <img id="prev-hist-foto" class="thumb-lg" src="../img/nossa-historia.jpg" alt="Prévia Nossa História">
+                    <div class="foto-upload__acoes">
+                        <label class="btn btn--sec btn--full" for="file-hist-foto">Trocar foto</label>
+                        <input type="file" id="file-hist-foto" accept="image/*" hidden>
+                        <span class="caminho-atual" id="txt-hist-foto">img/nossa-historia.jpg</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Galeria — Um dia na Bella Vista</h2>
+                <div class="campo">
+                    <label for="gal-titulo">Título da galeria</label>
+                    <input type="text" id="gal-titulo">
+                </div>
+                <div class="campo">
+                    <label for="gal-sub">Subtítulo</label>
+                    <textarea id="gal-sub" rows="2"></textarea>
+                </div>
+
+                <div id="lista-galeria" class="galeria-grid"></div>
+
+                <label class="btn btn--sec btn--full" for="file-add-galeria" style="margin-top: 12px;">+ Adicionar foto na galeria</label>
+                <input type="file" id="file-add-galeria" accept="image/*" hidden>
+            </div>
+        </section>
+
+        <!-- 5. INFORMAÇÕES -->
+        <section class="painel" id="painel-info" hidden>
+            <div class="card">
+                <h2>Contato, Redes e Endereço</h2>
+                <div class="campo">
+                    <label for="info-wpp">Número do WhatsApp (só números com 55 + DDD)</label>
+                    <input type="tel" id="info-wpp" placeholder="5591980193058">
+                </div>
+                <div class="campo">
+                    <label for="info-wpp-exib">WhatsApp exibido no site</label>
+                    <input type="text" id="info-wpp-exib" placeholder="(91) 98019-3058">
+                </div>
+                <div class="campo">
+                    <label for="info-insta">Instagram (@)</label>
+                    <input type="text" id="info-insta" placeholder="@padariabellavista">
+                </div>
+                <div class="campo">
+                    <label for="info-end1">Endereço (rua e número)</label>
+                    <input type="text" id="info-end1">
+                </div>
+                <div class="campo">
+                    <label for="info-end2">Bairro e cidade</label>
+                    <input type="text" id="info-end2">
+                </div>
+                <div class="campo">
+                    <label for="info-end-curto">Endereço curto (no Hero)</label>
+                    <input type="text" id="info-end-curto">
+                </div>
+                <div class="campo">
+                    <label for="info-ref">Ponto de referência</label>
+                    <input type="text" id="info-ref">
+                </div>
+                <div class="campo">
+                    <label for="info-entrega">Texto sobre entrega</label>
+                    <textarea id="info-entrega" rows="2"></textarea>
+                </div>
+                <div class="campo">
+                    <label for="info-pag">Formas de pagamento</label>
+                    <input type="text" id="info-pag">
+                </div>
+                <div class="campo">
+                    <label for="info-lema">Frase do rodapé</label>
+                    <input type="text" id="info-lema">
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Horários de funcionamento</h2>
+                <div class="campo">
+                    <label for="hor-titulo">Título</label>
+                    <input type="text" id="hor-titulo">
+                </div>
+                <div class="campo">
+                    <label for="hor-desc">Descrição</label>
+                    <textarea id="hor-desc" rows="2"></textarea>
+                </div>
+                <div class="campo">
+                    <label for="hor-sem">Segunda a sexta</label>
+                    <input type="text" id="hor-sem">
+                </div>
+                <div class="campo">
+                    <label for="hor-sab">Sábado</label>
+                    <input type="text" id="hor-sab">
+                </div>
+                <div class="campo">
+                    <label for="hor-dom">Domingo</label>
+                    <input type="text" id="hor-dom">
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Coffee Break &amp; Nossa História (textos)</h2>
+                <div class="campo">
+                    <label for="cb-titulo">Título Coffee Break</label>
+                    <input type="text" id="cb-titulo">
+                </div>
+                <div class="campo">
+                    <label for="cb-sub">Descrição Coffee Break</label>
+                    <textarea id="cb-sub" rows="3"></textarea>
+                </div>
+                <div class="campo">
+                    <label for="hist-titulo">Título Nossa História</label>
+                    <input type="text" id="hist-titulo">
+                </div>
+                <div class="campo">
+                    <label for="hist-p1">História — 1º parágrafo</label>
+                    <textarea id="hist-p1" rows="3"></textarea>
+                </div>
+                <div class="campo">
+                    <label for="hist-p2">História — 2º parágrafo</label>
+                    <textarea id="hist-p2" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Lista de produtos no formulário do WhatsApp</h2>
+                <p class="ajuda">Um produto por linha.</p>
+                <div class="campo">
+                    <label for="enc-produtos">Produtos disponíveis para encomenda</label>
+                    <textarea id="enc-produtos" rows="6"></textarea>
+                </div>
+                <div class="campo">
+                    <label for="enc-atalhos">Botões de atalho rápido (um por linha)</label>
+                    <textarea id="enc-atalhos" rows="4"></textarea>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Barra fixa inferior -->
+    <footer class="adm-barra">
+        <div class="adm-toast" id="adm-toast" hidden></div>
+        <div class="adm-barra__acoes">
+            <button type="button" class="btn btn--sec" id="btn-previa">Ver prévia</button>
+            <button type="button" class="btn btn--pri" id="btn-publicar">Publicar no site</button>
+        </div>
+    </footer>
+
+    <!-- Modal de configuração do token GitHub -->
+    <dialog class="adm-modal" id="modal-config">
+        <form method="dialog" class="adm-modal__box" id="form-config">
+            <h2>Acesso para publicar no site</h2>
+            <p class="ajuda">Cole aqui a chave de acesso (Token do GitHub) uma única vez. Ela fica salva apenas neste celular.</p>
+
+            <div class="campo">
+                <label for="cfg-repo">Repositório</label>
+                <input type="text" id="cfg-repo" value="paulinhaproflm-ops/bella-vista-cafeteria">
+            </div>
+            <div class="campo">
+                <label for="cfg-branch">Branch</label>
+                <input type="text" id="cfg-branch" value="main">
+            </div>
+            <div class="campo">
+                <label for="cfg-token">Chave de acesso (Token)</label>
+                <input type="password" id="cfg-token" placeholder="github_pat_...">
+            </div>
+
+            <p class="adm-modal__msg" id="cfg-msg" hidden></p>
+
+            <div class="adm-modal__acoes">
+                <button type="button" class="btn btn--pri btn--full" id="btn-salvar-cfg">Testar e salvar acesso</button>
+                <button type="button" class="btn btn--sec btn--full" id="btn-backup">Baixar cópia dos dados (JSON)</button>
+                <button type="submit" class="btn btn--ghost btn--full">Fechar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="admin.js"></script>
+</body>
+</html>

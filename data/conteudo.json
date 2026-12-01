@@ -1,0 +1,263 @@
+{
+  "marca": {
+    "nome": "Bella Vista — Pães e Doces",
+    "lemaRodape": "Cafeteria & Doceria artesanal em Val-de-Cans.",
+    "whatsapp": "5591980193058",
+    "whatsappExibicao": "(91) 98019-3058",
+    "instagram": "@padariabellavista",
+    "enderecoCurto": "Rua Florianópolis, 10, Val-de-Cans",
+    "enderecoLinha1": "Rua Florianópolis, 10",
+    "enderecoLinha2": "Val-de-Cans, Belém/PA",
+    "referencia": "Pertinho do Aeroporto Internacional de Belém.",
+    "entrega": "Em toda Belém e Ananindeua, com taxa informada na confirmação.",
+    "pagamento": "Pix, dinheiro, cartão de crédito ou débito."
+  },
+  "hero": {
+    "tituloAntes": "Café passado na hora,",
+    "tituloDestaque": "brownies artesanais",
+    "tituloDepois": "e doces feitos aqui.",
+    "subtitulo": "Um espaço acolhedor para desacelerar no café da manhã ou da tarde, pertinho do aeroporto. Há 7 anos unindo cafeteria, confeitaria artesanal e receitas de casa.",
+    "foto": "img/hero-brownie.jpg"
+  },
+  "horarios": {
+    "titulo": "Abrimos em dois turnos",
+    "descricao": "Cedo para o primeiro café e o brownie da manhã; no fim da tarde para o lanche. Das 11h às 15h a casa fecha.",
+    "semana": "6h às 11h e 15h às 19h",
+    "sabado": "7h às 11h",
+    "domingo": "Fechado",
+    "turnos": {
+      "0": [],
+      "1": [[6, 11], [15, 19]],
+      "2": [[6, 11], [15, 19]],
+      "3": [[6, 11], [15, 19]],
+      "4": [[6, 11], [15, 19]],
+      "5": [[6, 11], [15, 19]],
+      "6": [[7, 11]]
+    }
+  },
+  "destaques": {
+    "eyebrow": "Da vitrine para a mesa",
+    "titulo": "Os favoritos da casa",
+    "subtitulo": "Receitas preparadas diariamente na nossa cozinha, para comer na mesa com calma ou levar em caixas para presente.",
+    "itens": [
+      {
+        "nota": "Assinatura da casa",
+        "titulo": "Brownies artesanais",
+        "descricao": "Casquinha fina e crocante por fora, massa úmida de chocolate intenso e recheios generosos.",
+        "foto": "img/brownie-recheado.jpg",
+        "botaoTexto": "Encomendar",
+        "produtoPedido": "Brownie recheado"
+      },
+      {
+        "nota": "Cafeteria",
+        "titulo": "Cafés & Cappuccinos",
+        "descricao": "Café passado na hora, café com leite cremoso e cappuccino com chantilly e doce de leite.",
+        "foto": "img/galeria-cafe.jpg",
+        "botaoTexto": "Ver cardápio",
+        "produtoPedido": ""
+      },
+      {
+        "nota": "Para acompanhar",
+        "titulo": "Pastel folheado",
+        "descricao": "Massa leve em camadas que desmancha na mordida — a companhia perfeita para o seu café.",
+        "foto": "img/pastel-folheado.jpg",
+        "botaoTexto": "Encomendar",
+        "produtoPedido": "Pastel folheado"
+      }
+    ]
+  },
+  "cardapio": {
+    "eyebrow": "Feito na casa",
+    "titulo": "Cardápio",
+    "subtitulo": "Toque em Pedir para preencher sua encomenda no WhatsApp ou venha escolher direto na vitrine.",
+    "categorias": [
+      {
+        "id": "cat-cafes",
+        "titulo": "Cafés & Bebidas",
+        "itens": [
+          {
+            "nome": "Café passado na hora",
+            "descricao": "Aromático e encorpado, tirado em pequenos lotes ao longo do turno.",
+            "preco": "",
+            "disponibilidade": "No balcão",
+            "encomenda": false,
+            "pedirProduto": ""
+          },
+          {
+            "nome": "Café com leite cremoso",
+            "descricao": "Equilíbrio suave entre café fresco e leite vaporizado.",
+            "preco": "",
+            "disponibilidade": "No balcão",
+            "encomenda": false,
+            "pedirProduto": ""
+          },
+          {
+            "nome": "Cappuccino da casa",
+            "descricao": "Finalizado com chantilly fresco e calda de doce de leite.",
+            "preco": "",
+            "disponibilidade": "No balcão",
+            "encomenda": false,
+            "pedirProduto": ""
+          }
+        ]
+      },
+      {
+        "id": "cat-doces",
+        "titulo": "Brownies & Doces",
+        "itens": [
+          {
+            "nome": "Brownie artesanal",
+            "descricao": "Chocolate intenso, textura úmida e casquinha quebradiça.",
+            "preco": "",
+            "disponibilidade": "No balcão",
+            "encomenda": false,
+            "pedirProduto": "Brownie recheado"
+          },
+          {
+            "nome": "Brownie recheado",
+            "descricao": "Nosso clássico servido com recheio cremoso generoso.",
+            "preco": "",
+            "disponibilidade": "No balcão",
+            "encomenda": false,
+            "pedirProduto": "Brownie recheado"
+          },
+          {
+            "nome": "Bolo inteiro",
+            "descricao": "Sabores caseiros e festivos preparados para sua mesa ou comemoração.",
+            "preco": "",
+            "disponibilidade": "Sob encomenda",
+            "encomenda": true,
+            "pedirProduto": "Bolo inteiro"
+          }
+        ]
+      },
+      {
+        "id": "cat-acompanhar",
+        "titulo": "Para acompanhar o café",
+        "itens": [
+          {
+            "nome": "Pastel folheado",
+            "descricao": "Massa dourada em camadas leves e crocantes, assada nos dois turnos.",
+            "preco": "",
+            "disponibilidade": "No balcão",
+            "encomenda": false,
+            "pedirProduto": "Pastel folheado"
+          },
+          {
+            "nome": "Tapioca com chocolate",
+            "descricao": "Feita na hora com calda de chocolate derretido.",
+            "preco": "",
+            "disponibilidade": "No balcão",
+            "encomenda": false,
+            "pedirProduto": ""
+          },
+          {
+            "nome": "Cuscuz com leite de coco",
+            "descricao": "Quentinho, regado com leite de coco e coco ralado na hora.",
+            "preco": "",
+            "disponibilidade": "No balcão",
+            "encomenda": false,
+            "pedirProduto": ""
+          },
+          {
+            "nome": "Salgados assados",
+            "descricao": "Opções fresquinhas para o lanche da tarde na cafeteria.",
+            "preco": "",
+            "disponibilidade": "No balcão",
+            "encomenda": false,
+            "pedirProduto": ""
+          }
+        ]
+      },
+      {
+        "id": "cat-presentes",
+        "titulo": "Presentes & Eventos",
+        "itens": [
+          {
+            "nome": "Caixa de brownies",
+            "descricao": "Seleção embalada para presentear ou compartilhar no escritório.",
+            "preco": "",
+            "disponibilidade": "Sob encomenda",
+            "encomenda": true,
+            "pedirProduto": "Caixa de brownies"
+          },
+          {
+            "nome": "Cesta de café da manhã",
+            "descricao": "Montada com doces, salgados e itens da casa, entregue logo cedo.",
+            "preco": "",
+            "disponibilidade": "Sob encomenda",
+            "encomenda": true,
+            "pedirProduto": "Cesta de café da manhã"
+          },
+          {
+            "nome": "Cento de salgados",
+            "descricao": "Produção sob medida para aniversários, encontros e festas.",
+            "preco": "",
+            "disponibilidade": "Sob encomenda",
+            "encomenda": true,
+            "pedirProduto": "Cento de salgados"
+          },
+          {
+            "nome": "Coffee break",
+            "descricao": "Mesa completa com cafés, doces e salgados para empresas e eventos.",
+            "preco": "",
+            "disponibilidade": "Sob encomenda",
+            "encomenda": true,
+            "pedirProduto": "Coffee break"
+          }
+        ]
+      }
+    ]
+  },
+  "encomendas": {
+    "titulo": "Encomende pelo WhatsApp",
+    "subtitulo": "Escolha o que deseja e o WhatsApp abre com a mensagem pronta. Confirmamos o valor e o horário de retirada ou entrega direto por lá.",
+    "atalhos": [
+      "Brownie recheado",
+      "Caixa de brownies",
+      "Bolo inteiro",
+      "Cesta de café da manhã",
+      "Coffee break"
+    ],
+    "produtosSelect": [
+      "Brownie recheado",
+      "Caixa de brownies",
+      "Bolo inteiro",
+      "Cesta de café da manhã",
+      "Coffee break",
+      "Pastel folheado",
+      "Cento de salgados"
+    ]
+  },
+  "coffeeBreak": {
+    "eyebrow": "Eventos & Presentes",
+    "titulo": "Coffee break e cestas de café da manhã",
+    "subtitulo": "Levamos a qualidade da nossa cafeteria e doceria para reuniões, treinamentos e datas especiais, com montagem caprichada e entrega pontual em Belém e Ananindeua.",
+    "foto": "img/brownie-artesanal.jpg",
+    "item1Titulo": "Coffee break corporativo",
+    "item1Desc": "Cafés, sucos, brownies, doces e salgados sob medida para o número de pessoas.",
+    "item2Titulo": "Cestas & caixas de presente",
+    "item2Desc": "Montadas com carinho para aniversários e manhãs especiais, entregues logo cedo."
+  },
+  "historia": {
+    "eyebrow": "Desde agosto de 2019",
+    "titulo": "Sete anos de mesa posta em Val-de-Cans",
+    "paragrafo1": "A Bella Vista nasceu em Belém com um desejo simples: ser o ponto de encontro do bairro para um café bem tirado, um doce artesanal feito no dia e uma conversa sem pressa.",
+    "paragrafo2": "Tudo continua saindo da nossa própria cozinha, com cuidado em cada receita e aquele atendimento próximo em que quem vem uma vez já é reconhecido na segunda.",
+    "foto": "img/nossa-historia.jpg"
+  },
+  "galeria": {
+    "titulo": "Um dia na Bella Vista",
+    "subtitulo": "Do primeiro café da manhã às fornadas da tarde, momentos reais da nossa mesa.",
+    "fotos": [
+      { "src": "img/galeria-amigas.jpg", "alt": "Duas amigas sorrindo durante o café da manhã na Bella Vista" },
+      { "src": "img/galeria-cappuccino.jpg", "alt": "Cappuccino com chantilly e doce de leite na xícara da Bella Vista" },
+      { "src": "img/galeria-brownie.jpg", "alt": "Mão segurando um pedaço de brownie artesanal" },
+      { "src": "img/galeria-tapioca-chocolate.jpg", "alt": "Tapioca recebendo calda de chocolate" },
+      { "src": "img/galeria-cafe.jpg", "alt": "Xícara de café quente sobre tábua de madeira" },
+      { "src": "img/galeria-pastel-folheado.jpg", "alt": "Pastel folheado dourado no prato" },
+      { "src": "img/galeria-cuscuz-leite-coco.jpg", "alt": "Cuscuz recebendo leite de coco" },
+      { "src": "img/brownie-farelos.jpg", "alt": "Brownies artesanais em destaque" }
+    ]
+  }
+}
