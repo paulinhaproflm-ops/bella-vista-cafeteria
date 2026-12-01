@@ -741,10 +741,29 @@
         }
     }
 
-    if (window.fetch) {
+    function carregarFallbackLocal() {
+        if (!window.fetch) return;
         fetch("data/conteudo.json?v=" + Date.now())
             .then(function (res) { return res.ok ? res.json() : null; })
             .then(function (data) { if (data) aplicarConteudo(data); })
             .catch(function () { /* Mantém HTML estático como fallback */ });
+    }
+
+    var sb = window.BV_SUPABASE;
+    if (window.fetch && sb && sb.url && sb.key) {
+        fetch(sb.url + "/rest/v1/site_conteudo?id=eq.principal&select=dados", {
+            headers: { "apikey": sb.key }
+        })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (rows) {
+                if (Array.isArray(rows) && rows[0] && rows[0].dados) {
+                    aplicarConteudo(rows[0].dados);
+                } else {
+                    carregarFallbackLocal();
+                }
+            })
+            .catch(carregarFallbackLocal);
+    } else {
+        carregarFallbackLocal();
     }
 })();

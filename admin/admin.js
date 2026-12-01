@@ -2,39 +2,15 @@
     "use strict";
 
     var STORAGE_DRAFT = "bv_preview_draft";
-    var STORAGE_CFG = "bv_github_cfg";
-    var DEFAULT_CFG = {
-        repo: "paulinhaproflm-ops/bella-vista-cafeteria",
-        branch: "main",
-        token: ""
-    };
+    var sbCfg = window.BV_SUPABASE || {};
+    var sb = window.supabase && sbCfg.url && sbCfg.key
+        ? window.supabase.createClient(sbCfg.url, sbCfg.key)
+        : null;
 
     var dados = null;
-    var pendingUploads = {}; // { "img/upload-123.jpg": { base64: "...", dataUrl: "data:..." } }
+    var pendingUploads = {}; // { "upload-123.jpg": { blob: Blob, dataUrl: "data:..." } }
 
     function $(id) { return document.getElementById(id); }
-
-    function lerCfg() {
-        try {
-            var raw = localStorage.getItem(STORAGE_CFG);
-            if (!raw) return Object.assign({}, DEFAULT_CFG);
-            return Object.assign({}, DEFAULT_CFG, JSON.parse(raw));
-        } catch (e) {
-            return Object.assign({}, DEFAULT_CFG);
-        }
-    }
-
-    function salvarCfg(cfg) {
-        localStorage.setItem(STORAGE_CFG, JSON.stringify(cfg));
-        atualizarIndicadorAcesso();
-    }
-
-    function atualizarIndicadorAcesso() {
-        var cfg = lerCfg();
-        var ok = Boolean(cfg.token && cfg.token.trim());
-        $("ponto-acesso").setAttribute("data-ok", String(ok));
-        $("texto-acesso").textContent = ok ? "Conectado" : "Configurar";
-    }
 
     function mostrarToast(msg, tipo, linkHref, linkTexto) {
         var toast = $("adm-toast");
@@ -55,7 +31,7 @@
     }
 
     function marcarAlterado() {
-        $("status-rascunho").textContent = "Alterações não publicadas";
+        $("status-rascunho").textContent = "Alterações não salvas";
     }
 
     // Troca de abas
@@ -91,11 +67,12 @@
                 var ctx = canvas.getContext("2d");
                 ctx.drawImage(img, 0, 0, w, h);
                 var dataUrl = canvas.toDataURL("image/jpeg", 0.82);
-                var base64 = dataUrl.split(",")[1];
-                var filename = "img/upload-" + Date.now() + "-" + Math.floor(Math.random() * 1000) + ".jpg";
-                pendingUploads[filename] = { base64: base64, dataUrl: dataUrl };
-                callback(filename, dataUrl);
-                marcarAlterado();
+                canvas.toBlob(function (blob) {
+                    var key = "upload-" + Date.now() + "-" + Math.floor(Math.random() * 1000) + ".jpg";
+                    pendingUploads[key] = { blob: blob, dataUrl: dataUrl };
+                    callback(key, dataUrl);
+                    marcarAlterado();
+                }, "image/jpeg", 0.82);
             };
             img.src = ev.target.result;
         };
@@ -496,159 +473,132 @@
         window.open("../?preview=1", "_blank");
     });
 
-    // UTF-8 seguro para Base64 (preserva acentos)
-    function utf8ToBase64(str) {
-        var bytes = new TextEncoder().encode(str);
-        var bin = "";
-        bytes.forEach(function (b) { bin += String.fromCharCode(b); });
-        return btoa(bin);
-    }
-
-    async function githubPut(cfg, path, base64Content, message) {
-        var url = "https://api.github.com/repos/" + cfg.repo + "/contents/" + path;
-        var headers = {
-            "Authorization": "Bearer " + cfg.token,
-            "Accept": "application/vnd.github+json",
-            "Content-Type": "application/json"
-        };
-
-        var sha = null;
-        var getRes = await fetch(url + "?ref=" + encodeURIComponent(cfg.branch), { headers: headers });
-        if (getRes.ok) {
-            var info = await getRes.json();
-            sha = info.sha;
-        }
-
-        var body = {
-            message: message,
-            content: base64Content,
-            branch: cfg.branch
-        };
-        if (sha) body.sha = sha;
-
-        var putRes = await fetch(url, {
-            method: "PUT",
-            headers: headers,
-            body: JSON.stringify(body)
+    // Salvar direto no Supabase (0 segundos)
+    async function enviarFotoStorage(key, blob) {
+        var upRes = await sb.storage.from("fotos").upload(key, blob, {
+            contentType: "image/jpeg",
+            upsert: true
         });
-        if (!putRes.ok) {
-            var errData = await putRes.json().catch(function () { return {}; });
-            throw new Error(errData.message || "Erro " + putRes.status);
-        }
-        return putRes.json();
+        if (upRes.error) throw upRes.error;
+        var pub = sb.storage.from("fotos").getPublicUrl(key);
+        return pub.data.publicUrl;
     }
 
     $("btn-publicar").addEventListener("click", async function () {
-        var cfg = lerCfg();
-        if (!cfg.token) {
-            abrirModal("Configure sua chave de acesso antes de publicar.", "");
+        if (!sb) {
+            mostrarToast("Supabase não configurado.", "erro");
             return;
         }
-
         sincronizarCamposSimples();
         var btn = $("btn-publicar");
         btn.disabled = true;
-        btn.textContent = "Publicando…";
+        btn.textContent = "Salvando…";
 
         try {
-            var paths = Object.keys(pendingUploads);
-            for (var i = 0; i < paths.length; i++) {
-                var p = paths[i];
-                mostrarToast("Enviando foto " + (i + 1) + " de " + paths.length + "…");
-                await githubPut(cfg, p, pendingUploads[p].base64, "Adicionar foto pelo painel");
-                delete pendingUploads[p];
+            var keys = Object.keys(pendingUploads);
+            var urlMap = {};
+            for (var i = 0; i < keys.length; i++) {
+                var k = keys[i];
+                mostrarToast("Enviando foto " + (i + 1) + " de " + keys.length + "…");
+                urlMap[k] = await enviarFotoStorage(k, pendingUploads[k].blob);
+                delete pendingUploads[k];
             }
 
-            mostrarToast("Salvando alterações do site…");
-            var jsonStr = JSON.stringify(dados, null, 2) + "\n";
-            await githubPut(cfg, "data/conteudo.json", utf8ToBase64(jsonStr), "Atualizar conteúdo pelo painel");
+            function aplicarUrl(caminho) {
+                return urlMap[caminho] || caminho;
+            }
+            dados.hero.foto = aplicarUrl(dados.hero.foto);
+            dados.coffeeBreak.foto = aplicarUrl(dados.coffeeBreak.foto);
+            dados.historia.foto = aplicarUrl(dados.historia.foto);
+            (dados.destaques.itens || []).forEach(function (it) { it.foto = aplicarUrl(it.foto); });
+            (dados.galeria.fotos || []).forEach(function (f) { f.src = aplicarUrl(f.src); });
+
+            mostrarToast("Salvando no site…");
+            var res = await sb.from("site_conteudo").upsert({
+                id: "principal",
+                dados: dados,
+                updated_at: new Date().toISOString()
+            });
+            if (res.error) throw res.error;
 
             localStorage.removeItem(STORAGE_DRAFT);
-            $("status-rascunho").textContent = "Tudo salvo e publicado";
-            var siteUrl = "https://" + cfg.repo.split("/")[0] + ".github.io/" + cfg.repo.split("/")[1] + "/";
-            mostrarToast("Publicado! O site atualiza em ~1 minuto.", "ok", siteUrl, "Abrir site");
+            preencherCamposSimples();
+            renderDestaques();
+            renderGaleria();
+            $("status-rascunho").textContent = "Tudo salvo e no ar";
+            mostrarToast("Salvo! O site já foi atualizado.", "ok", "../", "Abrir site");
         } catch (err) {
-            mostrarToast("Não foi possível publicar: " + err.message, "erro");
+            mostrarToast("Não foi possível salvar: " + (err.message || err), "erro");
         } finally {
             btn.disabled = false;
-            btn.textContent = "Publicar no site";
+            btn.textContent = "Salvar no site";
         }
     });
 
-    // Modal de acesso
-    function abrirModal(msg, tipo) {
-        var cfg = lerCfg();
-        $("cfg-repo").value = cfg.repo;
-        $("cfg-branch").value = cfg.branch;
-        $("cfg-token").value = cfg.token;
-        var elMsg = $("cfg-msg");
-        if (msg) {
-            elMsg.textContent = msg;
-            if (tipo) elMsg.setAttribute("data-tipo", tipo);
-            else elMsg.removeAttribute("data-tipo");
-            elMsg.hidden = false;
-        } else {
-            elMsg.hidden = true;
-        }
-        $("modal-config").showModal();
-    }
-
-    $("btn-config").addEventListener("click", function () { abrirModal("", ""); });
-
-    $("btn-salvar-cfg").addEventListener("click", async function () {
-        var cfg = {
-            repo: $("cfg-repo").value.trim(),
-            branch: $("cfg-branch").value.trim() || "main",
-            token: $("cfg-token").value.trim()
-        };
-        var msgEl = $("cfg-msg");
-        if (!cfg.repo || !cfg.token) {
-            msgEl.textContent = "Preencha o repositório e a chave de acesso.";
-            msgEl.setAttribute("data-tipo", "erro");
-            msgEl.hidden = false;
-            return;
-        }
-        msgEl.textContent = "Testando conexão…";
-        msgEl.removeAttribute("data-tipo");
-        msgEl.hidden = false;
-
+    // Carregar conteúdo do Supabase (com fallback para data/conteudo.json)
+    async function carregarConteudo() {
+        $("status-rascunho").textContent = "Carregando…";
         try {
-            var res = await fetch("https://api.github.com/repos/" + cfg.repo, {
-                headers: { "Authorization": "Bearer " + cfg.token }
-            });
-            if (!res.ok) throw new Error("Chave inválida ou sem permissão (" + res.status + ")");
-            salvarCfg(cfg);
-            msgEl.textContent = "Acesso conectado e salvo neste aparelho!";
-            msgEl.setAttribute("data-tipo", "ok");
-        } catch (err) {
-            msgEl.textContent = err.message;
-            msgEl.setAttribute("data-tipo", "erro");
-        }
-    });
-
-    $("btn-backup").addEventListener("click", function () {
-        sincronizarCamposSimples();
-        var blob = new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" });
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "conteudo-bella-vista.json";
-        a.click();
-    });
-
-    // Inicialização
-    atualizarIndicadorAcesso();
-    fetch("../data/conteudo.json?v=" + Date.now())
-        .then(function (r) { return r.json(); })
-        .then(function (json) {
-            dados = json;
+            var res = await sb.from("site_conteudo").select("dados").eq("id", "principal").maybeSingle();
+            if (res.data && res.data.dados) {
+                dados = res.data.dados;
+            } else {
+                var f = await fetch("../data/conteudo.json?v=" + Date.now());
+                dados = await f.json();
+            }
             preencherCamposSimples();
             renderDestaques();
             renderCardapio();
             renderGaleria();
             $("status-rascunho").textContent = "Pronto para editar";
-        })
-        .catch(function () {
+        } catch (err) {
             $("status-rascunho").textContent = "Erro ao carregar dados";
-            mostrarToast("Não foi possível carregar data/conteudo.json.", "erro");
+            mostrarToast("Erro ao carregar dados do site.", "erro");
+        }
+    }
+
+    function mostrarPainel(autenticado) {
+        $("tela-login").hidden = autenticado;
+        $("app-admin").hidden = !autenticado;
+        if (autenticado && !dados) {
+            carregarConteudo();
+        }
+    }
+
+    // Login e Logout
+    $("form-login").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (!sb) return;
+        var email = $("login-email").value.trim();
+        var password = $("login-senha").value;
+        var erroEl = $("login-erro");
+        var btn = $("btn-entrar");
+
+        erroEl.hidden = true;
+        btn.disabled = true;
+        btn.textContent = "Entrando…";
+
+        var res = await sb.auth.signInWithPassword({ email: email, password: password });
+        btn.disabled = false;
+        btn.textContent = "Entrar no painel";
+
+        if (res.error) {
+            erroEl.textContent = "E-mail ou senha incorretos.";
+            erroEl.hidden = false;
+            return;
+        }
+        mostrarPainel(true);
+    });
+
+    $("btn-sair").addEventListener("click", async function () {
+        if (sb) await sb.auth.signOut();
+        dados = null;
+        mostrarPainel(false);
+    });
+
+    if (sb) {
+        sb.auth.getSession().then(function (res) {
+            mostrarPainel(Boolean(res.data && res.data.session));
         });
+    }
 })();

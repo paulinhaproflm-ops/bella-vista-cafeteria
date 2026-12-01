@@ -126,6 +126,7 @@ h1, h2, h3 {
 
 .campo input[type="text"],
 .campo input[type="tel"],
+.campo input[type="email"],
 .campo input[type="password"],
 .campo select,
 .campo textarea {
@@ -268,6 +269,48 @@ h1, h2, h3 {
 .adm-modal__msg { font-size: 13px; font-weight: 500; margin: 8px 0 0; }
 .adm-modal__msg[data-tipo="ok"] { color: var(--ok); }
 .adm-modal__msg[data-tipo="erro"] { color: var(--erro); }
+
+.login-wrap {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--espresso);
+}
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background: #fffaf3;
+    border-radius: 6px;
+    padding: 28px 22px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+}
+.login-logo {
+    display: block;
+    width: 112px;
+    height: auto;
+    margin: 0 auto 14px;
+}
+.login-card h1 {
+    text-align: center;
+    font-size: 1.65rem;
+    margin-bottom: 6px;
+}
+.login-card .ajuda {
+    text-align: center;
+}
+.login-card #btn-entrar {
+    margin-top: 10px;
+}
+.login-voltar {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--suave);
+    text-decoration: none;
+}
+.login-voltar:hover { color: var(--roast); }
 
 @media (max-width: 480px) {
     .linha-2 { grid-template-columns: 1fr; }
