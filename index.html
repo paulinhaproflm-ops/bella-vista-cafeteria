@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bella Vista — Pães e Doces | Cafeteria e Doceria em Val-de-Cans, Belém</title>
+    <meta name="description" content="Cafeteria e doceria artesanal em Val-de-Cans, Belém/PA, há 7 anos. Café passado na hora, brownies recheados, doces, pastel folheado, cestas de café da manhã e coffee break.">
+    <meta name="theme-color" content="#241610">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Work+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preload" as="image" href="img/hero-brownie.jpg">
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+        <div class="topo__barra contem">
+            <a href="#inicio" class="topo__marca">
+                <img src="img/logo-bella-vista-creme.png" width="776" height="519" alt="Bella Vista — Pães e Doces, voltar ao início">
+            </a>
+
+            <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">
+                <span class="menu-botao__icone" aria-hidden="true"></span>
+                Menu
+            </button>
+
+            <nav id="menu" class="menu" aria-label="Seções da página">
+                <ul>
+                    <li><a href="#destaques">Destaques</a></li>
+                    <li><a href="#cardapio">Cardápio</a></li>
+                    <li><a href="#encomendas">Encomendas</a></li>
+                    <li><a href="#coffee-break">Coffee break</a></li>
+                    <li><a href="#historia">História</a></li>
+                    <li><a href="#visite">Visite</a></li>
+                </ul>
+                <a href="#encomendas" class="botao botao--primario botao--pequeno">Encomendar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <!-- 1. ABERTURA: foto à direita dissolvida no espresso, logo e promessa à esquerda -->
+        <section id="inicio" class="abertura" aria-labelledby="titulo-abertura">
+            <div class="abertura__foto" aria-hidden="true">
+                <img src="img/hero-brownie.jpg" width="1000" height="1250" alt="">
+            </div>
+
+            <div class="abertura__conteudo contem">
+                <img class="abertura__logo" src="img/logo-bella-vista-creme.png" width="776" height="519" alt="Bella Vista — Pães e Doces">
+
+                <h1 id="titulo-abertura">Café passado na hora, <em>brownies artesanais</em> e doces feitos aqui.</h1>
+
+                <p class="abertura__sub">Um espaço acolhedor para desacelerar no café da manhã ou da tarde, pertinho do aeroporto. Há 7 anos unindo cafeteria, confeitaria artesanal e receitas de casa.</p>
+
+                <div class="abertura__acoes">
+                    <a href="#encomendas" class="botao botao--primario">Fazer uma encomenda</a>
+                    <a href="#cardapio" class="botao botao--claro-contorno">Ver o cardápio</a>
+                </div>
+
+                <p class="abertura__onde">
+                    <span class="selo" data-status hidden></span>
+                    <span>Rua Florianópolis, 10, Val-de-Cans</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. HORÁRIOS: faixa espresso com régua interativa -->
+        <section class="dia" aria-labelledby="titulo-dia">
+            <div class="contem dia__grade">
+                <div class="dia__texto">
+                    <h2 id="titulo-dia">Abrimos em dois turnos</h2>
+                    <p>Cedo para o primeiro café e o brownie da manhã; no fim da tarde para o lanche. Das 11h às 15h a casa fecha.</p>
+                </div>
+
+                <div class="dia__regua" data-regua hidden>
+                    <p class="dia__agora" data-regua-texto aria-live="polite"></p>
+                    <div class="regua" aria-hidden="true">
+                        <div class="regua__trilho" data-regua-trilho></div>
+                        <div class="regua__horas">
+                            <span>5h</span><span>8h</span><span>11h</span><span>14h</span><span>17h</span><span>20h</span>
+                        </div>
+                    </div>
+                </div>
+
+                <dl class="dia__semana">
+                    <div><dt>Segunda a sexta</dt><dd>6h às 11h e 15h às 19h</dd></div>
+                    <div><dt>Sábado</dt><dd>7h às 11h</dd></div>
+                    <div><dt>Domingo</dt><dd>Fechado</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- 3. DESTAQUES: 3 cards em areia clara sobre fundo latte -->
+        <section id="destaques" class="destaques" aria-labelledby="titulo-destaques">
+            <div class="contem">
+                <div class="secao-topo">
+                    <div>
+                        <p class="eyebrow">Da vitrine para a mesa</p>
+                        <h2 id="titulo-destaques">Os favoritos da casa</h2>
+                    </div>
+                    <p>Receitas preparadas diariamente na nossa cozinha, para comer na mesa com calma ou levar em caixas para presente.</p>
+                </div>
+
+                <div class="destaques__grade">
+                    <article class="produto">
+                        <figure class="produto__midia">
+                            <img src="img/brownie-recheado.jpg" width="880" height="1100" loading="lazy" alt="Brownie artesanal recheado servido em prato branco">
+                        </figure>
+                        <div class="produto__texto">
+                            <p class="produto__nota">Assinatura da casa</p>
+                            <h3>Brownies artesanais</h3>
+                            <p>Casquinha fina e crocante por fora, massa úmida de chocolate intenso e recheios generosos.</p>
+                            <div class="produto__acao">
+                                <button type="button" class="botao botao--primario botao--pequeno" data-pedir="Brownie recheado">Encomendar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="produto">
+                        <figure class="produto__midia">
+                            <img src="img/galeria-cafe.jpg" width="500" height="500" loading="lazy" alt="Xícara de café quente sobre tábua de madeira">
+                        </figure>
+                        <div class="produto__texto">
+                            <p class="produto__nota">Cafeteria</p>
+                            <h3>Cafés &amp; Cappuccinos</h3>
+                            <p>Café passado na hora, café com leite cremoso e cappuccino com chantilly e doce de leite.</p>
+                            <div class="produto__acao">
+                                <a href="#cardapio" class="botao botao--primario botao--pequeno">Ver cardápio</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="produto">
+                        <figure class="produto__midia">
+                            <img src="img/pastel-folheado.jpg" width="900" height="720" loading="lazy" alt="Pastel folheado dourado, com massa em camadas, em prato branco">
+                        </figure>
+                        <div class="produto__texto">
+                            <p class="produto__nota">Para acompanhar</p>
+                            <h3>Pastel folheado</h3>
+                            <p>Massa leve em camadas que desmancha na mordida — a companhia perfeita para o seu café.</p>
+                            <div class="produto__acao">
+                                <button type="button" class="botao botao--primario botao--pequeno" data-pedir="Pastel folheado">Encomendar</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CARDÁPIO: sem [preço], com descrição sensorial e ação direta -->
+        <section id="cardapio" class="cardapio" aria-labelledby="titulo-cardapio">
+            <div class="contem">
+                <div class="secao-topo">
+                    <div>
+                        <p class="eyebrow">Feito na casa</p>
+                        <h2 id="titulo-cardapio">Cardápio</h2>
+                    </div>
+                    <p>Toque em <strong>Pedir</strong> para preencher sua encomenda no WhatsApp ou venha escolher direto na vitrine.</p>
+                </div>
+
+                <div class="cardapio__grade">
+                    <section class="categoria" aria-labelledby="cat-cafes">
+                        <h3 id="cat-cafes">Cafés &amp; Bebidas</h3>
+                        <ul>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Café passado na hora</span>
+                                    <span class="item__desc">Aromático e encorpado, tirado em pequenos lotes ao longo do turno.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--balcao">No balcão</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Café com leite cremoso</span>
+                                    <span class="item__desc">Equilíbrio suave entre café fresco e leite vaporizado.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--balcao">No balcão</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Cappuccino da casa</span>
+                                    <span class="item__desc">Finalizado com chantilly fresco e calda de doce de leite.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--balcao">No balcão</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="categoria" aria-labelledby="cat-doces">
+                        <h3 id="cat-doces">Brownies &amp; Doces</h3>
+                        <ul>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Brownie artesanal</span>
+                                    <span class="item__desc">Chocolate intenso, textura úmida e casquinha quebradiça.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--balcao">No balcão</span>
+                                    <button type="button" class="pedir-link" data-pedir="Brownie recheado">Pedir &rarr;</button>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Brownie recheado</span>
+                                    <span class="item__desc">Nosso clássico servido com recheio cremoso generoso.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--balcao">No balcão</span>
+                                    <button type="button" class="pedir-link" data-pedir="Brownie recheado">Pedir &rarr;</button>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Bolo inteiro</span>
+                                    <span class="item__desc">Sabores caseiros e festivos preparados para sua mesa ou comemoração.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--encomenda">Sob encomenda</span>
+                                    <button type="button" class="pedir-link" data-pedir="Bolo inteiro">Pedir &rarr;</button>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="categoria" aria-labelledby="cat-acompanhar">
+                        <h3 id="cat-acompanhar">Para acompanhar o café</h3>
+                        <ul>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Pastel folheado</span>
+                                    <span class="item__desc">Massa dourada em camadas leves e crocantes, assada nos dois turnos.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--balcao">No balcão</span>
+                                    <button type="button" class="pedir-link" data-pedir="Pastel folheado">Pedir &rarr;</button>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Tapioca com chocolate</span>
+                                    <span class="item__desc">Feita na hora com calda de chocolate derretido.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--balcao">No balcão</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Cuscuz com leite de coco</span>
+                                    <span class="item__desc">Quentinho, regado com leite de coco e coco ralado na hora.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--balcao">No balcão</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Salgados assados</span>
+                                    <span class="item__desc">Opções fresquinhas para o lanche da tarde na cafeteria.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--balcao">No balcão</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="categoria" aria-labelledby="cat-presentes">
+                        <h3 id="cat-presentes">Presentes &amp; Eventos</h3>
+                        <ul>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Caixa de brownies</span>
+                                    <span class="item__desc">Seleção embalada para presentear ou compartilhar no escritório.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--encomenda">Sob encomenda</span>
+                                    <button type="button" class="pedir-link" data-pedir="Caixa de brownies">Pedir &rarr;</button>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Cesta de café da manhã</span>
+                                    <span class="item__desc">Montada com doces, salgados e itens da casa, entregue logo cedo.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--encomenda">Sob encomenda</span>
+                                    <button type="button" class="pedir-link" data-pedir="Cesta de café da manhã">Pedir &rarr;</button>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Cento de salgados</span>
+                                    <span class="item__desc">Produção sob medida para aniversários, encontros e festas.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--encomenda">Sob encomenda</span>
+                                    <button type="button" class="pedir-link" data-pedir="Cento de salgados">Pedir &rarr;</button>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item__info">
+                                    <span class="item__nome">Coffee break</span>
+                                    <span class="item__desc">Mesa completa com cafés, doces e salgados para empresas e eventos.</span>
+                                </div>
+                                <div class="item__meta">
+                                    <span class="tag tag--encomenda">Sob encomenda</span>
+                                    <button type="button" class="pedir-link" data-pedir="Coffee break">Pedir &rarr;</button>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ENCOMENDAS: atalhos rápidos + formulário WhatsApp -->
+        <section id="encomendas" class="encomendas" aria-labelledby="titulo-encomendas">
+            <div class="contem encomendas__grade">
+                <div class="encomendas__info">
+                    <p class="eyebrow">Sob medida</p>
+                    <h2 id="titulo-encomendas">Encomende pelo WhatsApp</h2>
+                    <p>Escolha o que deseja e o WhatsApp abre com a mensagem pronta. Confirmamos o valor e o horário de retirada ou entrega direto por lá.</p>
+
+                    <div class="atalhos-rapidos" aria-label="Atalhos de pedido rápido">
+                        <p class="atalhos-rapidos__titulo">Pedidos mais procurados:</p>
+                        <div class="atalhos-rapidos__lista">
+                            <button type="button" class="chip" data-pedir="Brownie recheado">Brownie recheado</button>
+                            <button type="button" class="chip" data-pedir="Caixa de brownies">Caixa de brownies</button>
+                            <button type="button" class="chip" data-pedir="Bolo inteiro">Bolo inteiro</button>
+                            <button type="button" class="chip" data-pedir="Cesta de café da manhã">Cesta de café da manhã</button>
+                            <button type="button" class="chip" data-pedir="Coffee break">Coffee break</button>
+                        </div>
+                    </div>
+
+                    <dl class="avisos">
+                        <div>
+                            <dt>Entrega</dt>
+                            <dd>Em toda Belém e Ananindeua, com taxa informada na confirmação.</dd>
+                        </div>
+                        <div>
+                            <dt>Pagamento</dt>
+                            <dd>Pix, dinheiro, cartão de crédito ou débito.</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <form class="pedido" id="form-pedido" novalidate>
+                    <h3 class="pedido__titulo">Seu pedido</h3>
+
+                    <div class="campo">
+                        <label for="nome">Seu nome</label>
+                        <input type="text" id="nome" name="nome" autocomplete="name" required aria-describedby="erro-nome">
+                        <p class="campo__erro" id="erro-nome" hidden></p>
+                    </div>
+
+                    <div class="campo-linha">
+                        <div class="campo">
+                            <label for="produto">Produto</label>
+                            <select id="produto" name="produto" required aria-describedby="erro-produto">
+                                <option value="">Escolha</option>
+                                <option>Brownie recheado</option>
+                                <option>Caixa de brownies</option>
+                                <option>Bolo inteiro</option>
+                                <option>Cesta de café da manhã</option>
+                                <option>Coffee break</option>
+                                <option>Pastel folheado</option>
+                                <option>Cento de salgados</option>
+                            </select>
+                            <p class="campo__erro" id="erro-produto" hidden></p>
+                        </div>
+
+                        <div class="campo">
+                            <label for="quantidade">Quantidade</label>
+                            <input type="number" id="quantidade" name="quantidade" min="1" max="999" value="1" inputmode="numeric" required aria-describedby="erro-quantidade">
+                            <p class="campo__erro" id="erro-quantidade" hidden></p>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="data">Para quando? <span class="opcional">(opcional)</span></label>
+                        <input type="date" id="data" name="data" aria-describedby="erro-data">
+                        <p class="campo__erro" id="erro-data" hidden></p>
+                    </div>
+
+                    <fieldset class="campo escolha">
+                        <legend>Como prefere receber?</legend>
+                        <label class="escolha__opcao">
+                            <input type="radio" name="entrega" value="retirar" checked>
+                            <span>Retiro na loja</span>
+                        </label>
+                        <label class="escolha__opcao">
+                            <input type="radio" name="entrega" value="entregar">
+                            <span>Quero entrega</span>
+                        </label>
+                    </fieldset>
+
+                    <div class="campo" data-campo-endereco hidden>
+                        <label for="endereco">Endereço de entrega</label>
+                        <input type="text" id="endereco" name="endereco" autocomplete="street-address" aria-describedby="dica-endereco erro-endereco">
+                        <p class="campo__dica" id="dica-endereco">Belém ou Ananindeua. A taxa é informada na confirmação.</p>
+                        <p class="campo__erro" id="erro-endereco" hidden></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="observacao">Observação <span class="opcional">(opcional)</span></label>
+                        <textarea id="observacao" name="observacao" rows="3" placeholder="Sabores, horário de retirada ou número de pessoas…"></textarea>
+                    </div>
+
+                    <button type="submit" class="botao botao--primario botao--largo">Enviar pedido no WhatsApp</button>
+
+                    <p class="pedido__retorno" data-retorno role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- 6. COFFEE BREAK E CESTAS: faixa fotográfica full-bleed estilo banner -->
+        <section id="coffee-break" class="empresas" aria-labelledby="titulo-empresas">
+            <div class="empresas__fundo" aria-hidden="true">
+                <img src="img/brownie-artesanal.jpg" width="1000" height="1000" loading="lazy" alt="">
+            </div>
+
+            <div class="contem empresas__conteudo">
+                <p class="eyebrow">Eventos &amp; Presentes</p>
+                <h2 id="titulo-empresas">Coffee break e cestas de café da manhã</h2>
+                <p>Levamos a qualidade da nossa cafeteria e doceria para reuniões, treinamentos e datas especiais, com montagem caprichada e entrega pontual em Belém e Ananindeua.</p>
+
+                <dl class="empresas__itens">
+                    <div>
+                        <dt>Coffee break corporativo</dt>
+                        <dd>Cafés, sucos, brownies, doces e salgados sob medida para o número de pessoas.</dd>
+                    </div>
+                    <div>
+                        <dt>Cestas &amp; caixas de presente</dt>
+                        <dd>Montadas com carinho para aniversários e manhãs especiais, entregues logo cedo.</dd>
+                    </div>
+                </dl>
+
+                <a class="botao botao--primario" href="https://wa.me/5591980193058?text=Ol%C3%A1%2C%20Bella%20Vista!%20Gostaria%20de%20um%20or%C3%A7amento%20de%20coffee%20break.%20N%C3%BAmero%20de%20pessoas%3A%20%20Data%3A%20" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+            </div>
+        </section>
+
+        <!-- 7. NOSSA HISTÓRIA: texto à esquerda e foto editorial à direita -->
+        <section id="historia" class="historia" aria-labelledby="titulo-historia">
+            <div class="contem historia__grade">
+                <div class="historia__texto">
+                    <p class="eyebrow">Desde agosto de 2019</p>
+                    <h2 id="titulo-historia">Sete anos de mesa posta em Val-de-Cans</h2>
+                    <p>A Bella Vista nasceu em Belém com um desejo simples: ser o ponto de encontro do bairro para um café bem tirado, um doce artesanal feito no dia e uma conversa sem pressa.</p>
+                    <p>Tudo continua saindo da nossa própria cozinha, com cuidado em cada receita e aquele atendimento próximo em que quem vem uma vez já é reconhecido na segunda.</p>
+                </div>
+
+                <figure class="historia__foto">
+                    <img src="img/nossa-historia.jpg" width="880" height="1100" loading="lazy" alt="Clientes sorrindo à mesa da Bella Vista com café, suco de laranja, cuscuz e doces">
+                </figure>
+            </div>
+        </section>
+
+        <!-- 8. GALERIA: mosaico editorial em linho -->
+        <section class="galeria" aria-labelledby="titulo-galeria">
+            <div class="contem">
+                <div class="secao-topo">
+                    <div>
+                        <p class="eyebrow">@padariabellavista</p>
+                        <h2 id="titulo-galeria">Um dia na Bella Vista</h2>
+                    </div>
+                    <p>Do primeiro café da manhã às fornadas da tarde, momentos reais da nossa mesa.</p>
+                </div>
+
+                <ul class="galeria__fotos">
+                    <li><img src="img/galeria-amigas.jpg" width="500" height="500" loading="lazy" alt="Duas amigas sorrindo durante o café da manhã na Bella Vista"></li>
+                    <li><img src="img/galeria-cappuccino.jpg" width="500" height="500" loading="lazy" alt="Cappuccino com chantilly e doce de leite na xícara da Bella Vista"></li>
+                    <li><img src="img/galeria-brownie.jpg" width="500" height="500" loading="lazy" alt="Mão segurando um pedaço de brownie artesanal"></li>
+                    <li><img src="img/galeria-tapioca-chocolate.jpg" width="500" height="500" loading="lazy" alt="Tapioca recebendo calda de chocolate"></li>
+                    <li><img src="img/galeria-cafe.jpg" width="500" height="500" loading="lazy" alt="Xícara de café quente sobre tábua de madeira"></li>
+                    <li><img src="img/galeria-pastel-folheado.jpg" width="500" height="500" loading="lazy" alt="Pastel folheado dourado no prato"></li>
+                    <li><img src="img/galeria-cuscuz-leite-coco.jpg" width="500" height="500" loading="lazy" alt="Cuscuz recebendo leite de coco"></li>
+                    <li><img src="img/brownie-farelos.jpg" width="1000" height="1000" loading="lazy" alt="Brownies artesanais em destaque"></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 9. COMO CHEGAR -->
+        <section id="visite" class="visite" aria-labelledby="titulo-visite">
+            <div class="contem visite__grade">
+                <div class="visite__texto">
+                    <p class="eyebrow">Venha tomar um café</p>
+                    <h2 id="titulo-visite">Como chegar</h2>
+                    <address>
+                        Rua Florianópolis, 10<br>
+                        Val-de-Cans, Belém/PA
+                    </address>
+                    <p class="visite__ref">Pertinho do Aeroporto Internacional de Belém.</p>
+                    <p class="visite__status"><span class="selo selo--claro" data-status hidden></span></p>
+                    <div class="visite__acoes">
+                        <a class="botao botao--primario" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Florian%C3%B3polis%2C%2010%2C%20Val-de-Cans%2C%20Bel%C3%A9m%20-%20PA" target="_blank" rel="noopener">Abrir no Google Maps</a>
+                        <a class="botao botao--contorno" href="https://wa.me/5591980193058" target="_blank" rel="noopener">WhatsApp (91) 98019-3058</a>
+                    </div>
+                </div>
+                <div class="visite__mapa">
+                    <iframe src="https://maps.google.com/maps?q=Rua%20Florian%C3%B3polis%2C%2010%2C%20Val-de-Cans%2C%20Bel%C3%A9m%20-%20PA&amp;output=embed" title="Mapa com a localização da Bella Vista — Pães e Doces" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="contem rodape__grade">
+            <div class="rodape__marca">
+                <img class="rodape__logo" src="img/logo-bella-vista-creme.png" width="776" height="519" loading="lazy" alt="Bella Vista — Pães e Doces">
+                <p class="rodape__lema">Cafeteria &amp; Doceria artesanal em Val-de-Cans.</p>
+            </div>
+            <div>
+                <h2 class="rodape__titulo">Fale com a gente</h2>
+                <ul class="rodape__lista">
+                    <li><a href="https://wa.me/5591980193058" target="_blank" rel="noopener">WhatsApp (91) 98019-3058</a></li>
+                    <li><a href="https://www.instagram.com/padariabellavista/" target="_blank" rel="noopener">Instagram @padariabellavista</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="rodape__titulo">Visite</h2>
+                <p>Rua Florianópolis, 10, Val-de-Cans, Belém/PA</p>
+                <p>Pix, dinheiro, crédito e débito.</p>
+            </div>
+        </div>
+        <p class="rodape__direitos contem"><small>&copy; 2026 Bella Vista — Pães e Doces</small></p>
+    </footer>
+
+    <!-- Atalho fixo de encomenda: só no celular -->
+    <a class="atalho" href="#encomendas" data-atalho>Encomendar</a>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
